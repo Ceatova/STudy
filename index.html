@@ -3,62 +3,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>متابعة ثانية ثانوي</title>
+<title>منصة المتابعة - دكتورة رودينا</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
-:root{--blue:#1e88e5;--dark:#1565c0;--green:#2e7d32;--orange:#ef6c00;--red:#c62828;--bg:#f3f6fa;--line:#e3e8ef;--muted:#64748b}
+:root{--navy:#0b2447;--blue:#19376d;--teal:#0e9aa7;--sky:#e8f4fa;--green:#2e9d5b;--orange:#f08a24;--red:#d64545;--bg:#f2f6fa;--line:#e2e8f0;--muted:#64748b;--card:#fff}
 *{box-sizing:border-box;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
-body{margin:0;background:var(--bg);color:#111827;padding:12px}
-.wrap{max-width:1000px;margin:auto}
-header{background:linear-gradient(135deg,#1e88e5,#42a5f5);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
-h1{margin:0 0 4px;font-size:22px}
-header p{margin:0;font-size:13px;opacity:.92}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-h2{font-size:16px;color:var(--dark);margin:0 0 10px}
+body{margin:0;background:var(--bg);color:#0f172a}
+.wrap{max-width:1150px;margin:auto;padding:14px}
+.banner{background:linear-gradient(135deg,#0b2447 0%,#19376d 55%,#0e9aa7 100%);color:#fff;border-radius:20px;padding:26px 24px;position:relative;overflow:hidden;margin-bottom:16px}
+.banner:after{content:"⚕";position:absolute;left:18px;top:-20px;font-size:150px;opacity:.08}
+.banner h1{margin:0 0 6px;font-size:26px}
+.banner .sub{opacity:.92;font-size:15px;margin-bottom:10px}
+.banner .dream{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:99px;font-size:13px}
+.userbar{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:12px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+h2{font-size:16px;margin:0 0 12px;color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;border-top:4px solid var(--teal)}
+.stat .n{font-size:28px;font-weight:800}.stat .l{font-size:12px;color:var(--muted)}
+.stat.red{border-top-color:var(--red)}.stat.green{border-top-color:var(--green)}.stat.orange{border-top-color:var(--orange)}
+.two{display:grid;grid-template-columns:260px 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.donut{width:170px;height:170px;border-radius:50%;margin:auto;display:grid;place-items:center}
+.donut div{width:116px;height:116px;background:#fff;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:800;color:var(--blue)}
+.bar{height:10px;background:#e5e9f0;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:var(--teal)}
+.subrow{margin-bottom:12px}.subrow .t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
 label{display:block;font-size:12px;color:var(--muted);margin:6px 0 3px}
-input,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:14px}
-button{border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;font-size:13px}
-button.sec{background:#eef2ff;color:var(--dark)}
-button.del{background:var(--red);padding:5px 9px;font-size:12px}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>div{flex:1;min-width:130px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.tab{padding:7px 14px;border-radius:99px;background:#e2e8f0;color:#334155}
-.tab.on{background:var(--blue);color:#fff}
-.unit{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
-.uh{background:#f1f5f9;padding:8px 10px;font-weight:700;color:var(--dark)}
-.item{display:grid;grid-template-columns:1fr 70px 130px 50px;gap:6px;padding:7px 10px;border-top:1px solid var(--line);align-items:center;font-size:14px}
-@media(max-width:600px){.item{grid-template-columns:1fr 1fr}}
-.pill{padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;text-align:center}
-.s0{background:#ffebee;color:var(--red)}.s1{background:#fff3e0;color:var(--orange)}.s2{background:#e8f5e9;color:var(--green)}
-.small{font-size:12px;color:var(--muted)}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;font-size:14px;background:#fff}
+button{border:0;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;font-size:13px}
+button.sec{background:#eaf1fb;color:var(--blue)}button.del{background:var(--red);padding:5px 9px;font-size:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>div{flex:1;min-width:140px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{background:#e8eef6;color:#334155;border-radius:99px;padding:8px 16px}.tab.on{background:var(--teal);color:#fff}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{background:#fff;border:1px solid var(--line);color:#334155;padding:6px 12px;border-radius:99px;font-size:12px}.chip.on{background:var(--navy);color:#fff}
+.unit{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.uh{background:var(--sky);padding:9px 12px;font-weight:700;color:var(--blue);display:flex;justify-content:space-between}
+.item{padding:10px 12px;border-top:1px solid var(--line)}
+.item .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.item .name{font-weight:700}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--muted)}
+.tag{background:#f1f5f9;border-radius:6px;padding:3px 8px}
+.tag.late{background:#fde8e8;color:var(--red);font-weight:700}.tag.exam{background:#fff1e0;color:var(--orange);font-weight:700}
+.tag.src{background:#e6f7f8;color:#0b7380}
+a{color:var(--teal);font-weight:700;text-decoration:none}
+.pill{padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700}
+.s0{background:#fde8e8;color:var(--red)}.s1{background:#fff1e0;color:var(--orange)}.s2{background:#e3f6ea;color:var(--green)}
+.note{margin-top:8px}.note input{font-size:13px}
+.empty{color:var(--muted);font-size:13px;padding:10px}
 .hidden{display:none}
-#login{max-width:400px;margin:50px auto}
-.bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-top:6px}
-.bar span{display:block;height:100%;background:var(--green)}
+#login{max-width:420px;margin:60px auto}
+.quote{font-size:13px;color:var(--muted);text-align:center;margin:20px 0}
+.back-row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}
 </style>
 </head>
 <body>
 <div id="login" class="card">
-<h2>تسجيل الدخول</h2>
+<h2>🔐 تسجيل الدخول</h2>
 <label>البريد الإلكتروني</label><input id="email" type="email">
 <label>كلمة المرور</label><input id="password" type="password">
-<button style="margin-top:10px" onclick="login()">دخول</button>
-<p id="msg" class="small"></p>
+<button style="margin-top:12px;width:100%" onclick="login()">دخول</button>
+<p id="msg" style="font-size:12px;color:var(--red)"></p>
 </div>
 
 <div id="app" class="wrap hidden">
-<header>
-<h1>📘 متابعة ثانية ثانوي</h1>
-<p>عربي • إنجليزي • فيزياء • تاريخ</p>
-<div style="margin-top:8px"><span id="who" class="small" style="color:#fff"></span> <button class="sec" onclick="auth.signOut()">خروج</button></div>
-</header>
+<div class="banner">
+<h1>منصة المتابعة — دكتورة رودينا</h1>
+<div class="sub">تانية بكالوريا</div>
+<div class="dream">🎯 الحلم: كلية الطب — خطوة بخطوة</div>
+<div class="userbar"><span id="who"></span><button class="sec" onclick="auth.signOut()">خروج</button></div>
+</div>
 
-<div class="card">
-<h2>📊 نسبة الإنجاز</h2>
-<div id="pct" style="font-size:26px;font-weight:800">0%</div>
-<div class="bar"><span id="pbar" style="width:0%"></span></div>
+<div class="stats">
+<div class="stat"><div class="n" id="stTotal">0</div><div class="l">إجمالي المطلوب</div></div>
+<div class="stat green"><div class="n" id="stDone">0</div><div class="l">منجز</div></div>
+<div class="stat orange"><div class="n" id="stProg">0</div><div class="l">جارٍ</div></div>
+<div class="stat red"><div class="n" id="stBack">0</div><div class="l">تراكم متأخر</div></div>
+</div>
+
+<div class="two">
+<div class="card"><h2>📈 الإنجاز العام</h2><div class="donut" id="donut"><div id="donutTxt">0%</div></div></div>
+<div class="card"><h2>📚 التقدم حسب المادة</h2><div id="subBars"></div></div>
+</div>
+
+<div class="card" id="backCard">
+<h2>⚠️ التراكم (متأخر عن موعده)</h2>
+<div id="backList"></div>
+</div>
+
+<div class="card" id="examCard">
+<h2>📝 الامتحانات القادمة</h2>
+<div id="examList"></div>
 </div>
 
 <div id="admin" class="card hidden">
@@ -67,17 +104,25 @@ button.del{background:var(--red);padding:5px 9px;font-size:12px}
 <div><label>المادة</label><select id="fSubject"></select></div>
 <div><label>الوحدة</label><input id="fUnit" placeholder="الوحدة الأولى"></div>
 <div><label>الدرس / الامتحان</label><input id="fName"></div>
-<div><label>النوع</label><select id="fType"><option value="lesson">درس</option><option value="exam">امتحان</option></select></div>
-<div><label>اليوم</label><select id="fDay"></select></div>
+<div><label>النوع</label><select id="fType"><option value="lesson">درس</option><option value="exam">امتحان</option><option value="hw">واجب</option></select></div>
 </div>
-<button style="margin-top:10px" onclick="addItem()">إضافة</button>
+<div class="row">
+<div><label>موعد التسليم</label><input id="fDue" type="date"></div>
+<div><label>الأولوية</label><select id="fPri"><option value="1">عادية</option><option value="2">مهمة</option><option value="3">عاجلة</option></select></div>
+<div><label>مصدر المذكرة</label><input id="fSrc" placeholder="مثال: مذكرة أ/ فلان - ص 20"></div>
+<div><label>رابط (اختياري)</label><input id="fLink" placeholder="https://..."></div>
+</div>
+<div class="row"><div><label>تعليمات</label><input id="fNote" placeholder="مثال: حل 10 أسئلة"></div></div>
+<button style="margin-top:12px" onclick="addItem()">إضافة</button>
 </div>
 
 <div class="card">
-<h2>📚 المواد</h2>
+<h2>🗂️ المواد والدروس</h2>
 <div class="tabs" id="tabs"></div>
+<div class="filters" id="filters"></div>
 <div id="list"></div>
 </div>
+<div class="quote">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾ — كل يوم مذاكرة يقرّبك من حلمك.</div>
 </div>
 
 <script>
@@ -94,39 +139,62 @@ const ADMIN_EMAIL="egywan@gmail.com";
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.database();
 const SUBJECTS=["عربي","إنجليزي","فيزياء","تاريخ"];
-const DAYS=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
 const ST=["لم تبدأ","جارية","منجزة"];
-let isAdmin=false,active=SUBJECTS[0],items={};
-fSubject.innerHTML=SUBJECTS.map(s=>`<option>${s}</option>`).join("");
-fDay.innerHTML=DAYS.map(s=>`<option>${s}</option>`).join("");
+const TYPES={lesson:"درس",exam:"امتحان",hw:"واجب"};
+const $=id=>document.getElementById(id);
+let isAdmin=false,active=SUBJECTS[0],filter="all",items={};
+$("fSubject").innerHTML=SUBJECTS.map(s=>`<option>${s}</option>`).join("");
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const daysLate=due=>{if(!due)return 0;const d=new Date(due+"T00:00:00");return Math.floor((today()-d)/864e5)};
+const safeLink=u=>/^https?:\/\//i.test(u||"")?u:"";
 
-function login(){auth.signInWithEmailAndPassword(email.value.trim(),password.value).catch(e=>msg.textContent="خطأ: "+e.message)}
+function login(){auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value).catch(e=>$("msg").textContent="خطأ: "+e.message)}
 auth.onAuthStateChanged(u=>{
- login_el=document.getElementById("login");
- if(!u){login_el.classList.remove("hidden");app.classList.add("hidden");return}
- login_el.classList.add("hidden");app.classList.remove("hidden");
+ if(!u){$("login").classList.remove("hidden");$("app").classList.add("hidden");return}
+ $("login").classList.add("hidden");$("app").classList.remove("hidden");
  isAdmin=(u.email||"").toLowerCase()===ADMIN_EMAIL;
- who.textContent=(isAdmin?"ولي الأمر: ":"الطالبة: ")+u.email;
- admin.classList.toggle("hidden",!isAdmin);
- db.ref("items").on("value",s=>{items=s.val()||{};render()});
+ $("who").textContent=(isAdmin?"ولي الأمر: ":"الطالبة: ")+u.email;
+ $("admin").classList.toggle("hidden",!isAdmin);
+ db.ref("items").on("value",s=>{items=s.val()||{};render()},e=>alert("لا توجد صلاحية قراءة: "+e.message));
 });
 function addItem(){
  if(!isAdmin)return;
- if(!fUnit.value.trim()||!fName.value.trim())return alert("اكتب الوحدة والدرس");
- db.ref("items").push({subject:fSubject.value,unit:fUnit.value.trim(),name:fName.value.trim(),type:fType.value,day:fDay.value,status:0,created:Date.now()});
- fName.value="";
+ const unit=$("fUnit").value.trim(),name=$("fName").value.trim();
+ if(!unit||!name)return alert("اكتب الوحدة والدرس");
+ db.ref("items").push({subject:$("fSubject").value,unit,name,type:$("fType").value,due:$("fDue").value||"",priority:+$("fPri").value,source:$("fSrc").value.trim(),link:$("fLink").value.trim(),note:$("fNote").value.trim(),status:0,created:Date.now()})
+  .then(()=>{$("fName").value="";$("fSrc").value="";$("fLink").value="";$("fNote").value=""}).catch(e=>alert("فشل الحفظ: "+e.message));
 }
 function setStatus(id,v){db.ref("items/"+id+"/status").set(+v)}
-function delItem(id){if(isAdmin&&confirm("حذف؟"))db.ref("items/"+id).remove()}
+function setNote(id,v){db.ref("items/"+id+"/studentNote").set(v)}
+function delItem(id){if(isAdmin&&confirm("حذف هذا العنصر؟"))db.ref("items/"+id).remove()}
+
 function render(){
- tabs.innerHTML=SUBJECTS.map(s=>`<button class="tab ${s===active?"on":""}" onclick="active='${s}';render()">${s}</button>`).join("");
- const all=Object.entries(items);
- const done=all.filter(([,i])=>i.status==2).length;
+ const all=Object.entries(items).map(([id,i])=>({id,...i}));
+ const done=all.filter(i=>i.status==2).length,prog=all.filter(i=>i.status==1).length;
+ const back=all.filter(i=>i.status!=2&&i.due&&daysLate(i.due)>0).sort((a,b)=>b.priority-a.priority||daysLate(b.due)-daysLate(a.due));
  const p=all.length?Math.round(done/all.length*100):0;
- pct.textContent=p+"% ("+done+"/"+all.length+")";pbar.style.width=p+"%";
- const mine=all.filter(([,i])=>i.subject===active);
- const units={};mine.forEach(([id,i])=>{(units[i.unit]=units[i.unit]||[]).push([id,i])});
- list.innerHTML=Object.keys(units).map(u=>`<div class="unit"><div class="uh">${u}</div>${units[u].map(([id,i])=>`<div class="item"><span>${i.type==="exam"?"📝 ":""}${i.name}</span><span class="small">${i.day}</span><select onchange="setStatus('${id}',this.value)">${ST.map((s,k)=>`<option value="${k}" ${i.status==k?"selected":""}>${s}</option>`).join("")}</select>${isAdmin?`<button class="del" onclick="delItem('${id}')">حذف</button>`:`<span class="pill s${i.status}">${ST[i.status]}</span>`}</div>`).join("")}</div>`).join("")||'<p class="small">لا يوجد مطلوب في هذه المادة بعد.</p>';
+ $("stTotal").textContent=all.length;$("stDone").textContent=done;$("stProg").textContent=prog;$("stBack").textContent=back.length;
+ $("donut").style.background=`conic-gradient(var(--teal) ${p*3.6}deg,#e5e9f0 0)`;$("donutTxt").textContent=p+"%";
+ $("subBars").innerHTML=SUBJECTS.map(s=>{const a=all.filter(i=>i.subject===s),d=a.filter(i=>i.status==2).length,pc=a.length?Math.round(d/a.length*100):0,b=back.filter(i=>i.subject===s).length;
+  return `<div class="subrow"><div class="t"><b>${s}</b><span>${d}/${a.length} • ${pc}%${b?` • <span style="color:var(--red)">متأخر ${b}</span>`:""}</span></div><div class="bar"><span style="width:${pc}%"></span></div></div>`}).join("");
+ $("backList").innerHTML=back.length?back.map(i=>`<div class="back-row"><span><b>${esc(i.subject)}</b> — ${esc(i.name)}${i.source?` <span class="tag src">${esc(i.source)}</span>`:""}</span><span class="tag late">متأخر ${daysLate(i.due)} يوم</span></div>`).join(""):'<div class="empty">✅ لا يوجد تراكم. ممتازة!</div>';
+ const ex=all.filter(i=>i.type==="exam"&&i.status!=2&&i.due&&daysLate(i.due)<=0).sort((a,b)=>a.due>b.due?1:-1);
+ $("examList").innerHTML=ex.length?ex.map(i=>`<div class="back-row"><span><b>${esc(i.subject)}</b> — ${esc(i.name)}</span><span class="tag exam">${i.due} • بعد ${-daysLate(i.due)} يوم</span></div>`).join(""):'<div class="empty">لا توجد امتحانات قادمة.</div>';
+ $("tabs").innerHTML=SUBJECTS.map(s=>`<button class="tab ${s===active?"on":""}" onclick="active='${s}';render()">${s}</button>`).join("");
+ const F=[["all","الكل"],["0","لم تبدأ"],["1","جارية"],["2","منجزة"],["late","متأخر"]];
+ $("filters").innerHTML=F.map(([k,l])=>`<button class="chip ${filter===k?"on":""}" onclick="filter='${k}';render()">${l}</button>`).join("");
+ let mine=all.filter(i=>i.subject===active);
+ if(filter==="late")mine=mine.filter(i=>i.status!=2&&i.due&&daysLate(i.due)>0);else if(filter!=="all")mine=mine.filter(i=>String(i.status)===filter);
+ const units={};mine.forEach(i=>{(units[i.unit]=units[i.unit]||[]).push(i)});
+ $("list").innerHTML=Object.keys(units).map(u=>{const arr=units[u].sort((a,b)=>(a.due||"9")>(b.due||"9")?1:-1);const d=arr.filter(i=>i.status==2).length;
+  return `<div class="unit"><div class="uh"><span>${esc(u)}</span><span>${d}/${arr.length}</span></div>${arr.map(i=>{
+   const late=i.status!=2&&i.due&&daysLate(i.due)>0,link=safeLink(i.link);
+   return `<div class="item"><div class="top"><span class="name">${i.type==="exam"?"📝 ":i.type==="hw"?"✏️ ":"📖 "}${esc(i.name)}</span>
+   <span style="display:flex;gap:6px;align-items:center"><select style="width:120px" onchange="setStatus('${i.id}',this.value)">${ST.map((s,k)=>`<option value="${k}" ${i.status==k?"selected":""}>${s}</option>`).join("")}</select>${isAdmin?`<button class="del" onclick="delItem('${i.id}')">حذف</button>`:""}</span></div>
+   <div class="meta"><span class="pill s${i.status}">${ST[i.status]}</span><span class="tag">${TYPES[i.type]||"درس"}</span>${i.due?`<span class="tag ${late?"late":""}">${late?"متأخر "+daysLate(i.due)+" يوم • ":"📅 "}${i.due}</span>`:""}${i.priority==3?'<span class="tag late">عاجل</span>':i.priority==2?'<span class="tag exam">مهم</span>':""}${i.source?`<span class="tag src">📚 ${esc(i.source)}</span>`:""}${link?`<a href="${esc(link)}" target="_blank" rel="noopener">🔗 فتح الرابط</a>`:""}</div>
+   ${i.note?`<div class="meta">📌 ${esc(i.note)}</div>`:""}
+   <div class="note"><input placeholder="ملاحظة منك (اختياري)" value="${esc(i.studentNote||"")}" onchange="setNote('${i.id}',this.value)"></div></div>`}).join("")}</div>`}).join("")||'<div class="empty">لا توجد عناصر في هذا العرض.</div>';
 }
 </script>
 </body>
