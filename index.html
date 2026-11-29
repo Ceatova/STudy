@@ -8,161 +8,125 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
-:root{--blue:#1e88e5;--dark:#1565c0;--green:#2e7d32;--orange:#ef6c00;--red:#c62828;--bg:#f3f6fa;--card:#fff;--line:#e3e8ef;--muted:#64748b}
+:root{--blue:#1e88e5;--dark:#1565c0;--green:#2e7d32;--orange:#ef6c00;--red:#c62828;--bg:#f3f6fa;--line:#e3e8ef;--muted:#64748b}
 *{box-sizing:border-box;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
-body{margin:0;background:var(--bg);color:#111827;padding:14px}
-.wrap{max-width:1100px;margin:auto}
-header{background:linear-gradient(135deg,#1e88e5,#42a5f5);color:#fff;border-radius:16px;padding:18px;margin-bottom:14px}
-h1{margin:0 0 5px;font-size:23px}
-header p{margin:0;opacity:.92;font-size:13px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:14px;box-shadow:0 1px 5px rgba(15,23,42,.06)}
-h2{font-size:17px;color:var(--dark);margin:0 0 10px}
-input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:14px}
-button{border:0;border-radius:8px;padding:8px 13px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;font-size:13px}
-button.secondary{background:#eef2ff;color:var(--dark)}
-button.danger{background:var(--red)}
-button.small{padding:5px 9px;font-size:12px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
-.row>div{flex:1;min-width:140px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{border-bottom:1px solid var(--line);padding:8px;text-align:center}
-th{background:#eff6ff;color:var(--dark)}
-.status{padding:3px 8px;border-radius:99px;font-size:11px;font-weight:700;display:inline-block}
-.s0{background:#ffebee;color:var(--red)}
-.s1{background:#fff3e0;color:var(--orange)}
-.s2{background:#e8f5e9;color:var(--green)}
+body{margin:0;background:var(--bg);color:#111827;padding:12px}
+.wrap{max-width:1000px;margin:auto}
+header{background:linear-gradient(135deg,#1e88e5,#42a5f5);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+h1{margin:0 0 4px;font-size:22px}
+header p{margin:0;font-size:13px;opacity:.92}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:16px;color:var(--dark);margin:0 0 10px}
+label{display:block;font-size:12px;color:var(--muted);margin:6px 0 3px}
+input,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+button{border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;font-size:13px}
+button.sec{background:#eef2ff;color:var(--dark)}
+button.del{background:var(--red);padding:5px 9px;font-size:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>div{flex:1;min-width:130px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.tab{padding:7px 12px;border-radius:99px;background:#e2e8f0;border:0;color:#334155;font-weight:700}
-.tab.active{background:var(--blue);color:#fff}
+.tab{padding:7px 14px;border-radius:99px;background:#e2e8f0;color:#334155}
+.tab.on{background:var(--blue);color:#fff}
 .unit{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
-.unit-head{background:#f1f5f9;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
-.lesson{display:grid;grid-template-columns:1fr 130px 90px;gap:6px;padding:6px 10px;border-top:1px solid var(--line);align-items:center}
-@media(max-width:620px){.lesson{grid-template-columns:1fr}}
+.uh{background:#f1f5f9;padding:8px 10px;font-weight:700;color:var(--dark)}
+.item{display:grid;grid-template-columns:1fr 70px 130px 50px;gap:6px;padding:7px 10px;border-top:1px solid var(--line);align-items:center;font-size:14px}
+@media(max-width:600px){.item{grid-template-columns:1fr 1fr}}
+.pill{padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;text-align:center}
+.s0{background:#ffebee;color:var(--red)}.s1{background:#fff3e0;color:var(--orange)}.s2{background:#e8f5e9;color:var(--green)}
 .small{font-size:12px;color:var(--muted)}
-#auth{max-width:420px;margin:40px auto}
 .hidden{display:none}
+#login{max-width:400px;margin:50px auto}
+.bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar span{display:block;height:100%;background:var(--green)}
 </style>
 </head>
 <body>
-<div id="auth" class="card">
+<div id="login" class="card">
 <h2>تسجيل الدخول</h2>
 <label>البريد الإلكتروني</label><input id="email" type="email">
 <label>كلمة المرور</label><input id="password" type="password">
-<button onclick="login()">دخول</button>
-<p class="small">استخدمي البريد وكلمة المرور التي أنشأها ولي الأمر لك.</p>
-<p id="authMsg" class="small"></p>
+<button style="margin-top:10px" onclick="login()">دخول</button>
+<p id="msg" class="small"></p>
 </div>
 
 <div id="app" class="wrap hidden">
 <header>
 <h1>📘 متابعة ثانية ثانوي</h1>
-<p>عربي • إنجليزي • فيزياء • تاريخ — الوحدات والدروس والامتحانات</p>
-<div class="row" style="margin-top:10px">
-<div><span id="userEmail" class="small"></span></div>
-<div><button class="secondary" onclick="logout()">خروج</button></div>
-</div>
+<p>عربي • إنجليزي • فيزياء • تاريخ</p>
+<div style="margin-top:8px"><span id="who" class="small" style="color:#fff"></span> <button class="sec" onclick="auth.signOut()">خروج</button></div>
 </header>
 
-<div id="adminPanel" class="card hidden">
-<h2>➕ إضافة من ولي الأمر</h2>
+<div class="card">
+<h2>📊 نسبة الإنجاز</h2>
+<div id="pct" style="font-size:26px;font-weight:800">0%</div>
+<div class="bar"><span id="pbar" style="width:0%"></span></div>
+</div>
+
+<div id="admin" class="card hidden">
+<h2>➕ إضافة مطلوب (ولي الأمر)</h2>
 <div class="row">
-<div><label>المادة</label><select id="aSubject"></select></div>
-<div><label>اسم الوحدة</label><input id="aUnit" placeholder="الوحدة الأولى"></div>
-<div><label>اسم الدرس أو الامتحان</label><input id="aLesson" placeholder="درس / امتحان"></div>
-<div><label>النوع</label><select id="aType"><option value="lesson">درس</option><option value="exam">امتحان</option></select></div>
-<div><label>اليوم</label><select id="aDay"></select></div>
+<div><label>المادة</label><select id="fSubject"></select></div>
+<div><label>الوحدة</label><input id="fUnit" placeholder="الوحدة الأولى"></div>
+<div><label>الدرس / الامتحان</label><input id="fName"></div>
+<div><label>النوع</label><select id="fType"><option value="lesson">درس</option><option value="exam">امتحان</option></select></div>
+<div><label>اليوم</label><select id="fDay"></select></div>
 </div>
-<button onclick="addItem()" style="margin-top:10px">إضافة</button>
+<button style="margin-top:10px" onclick="addItem()">إضافة</button>
 </div>
 
 <div class="card">
-<h2>📚 الوحدات والدروس</h2>
+<h2>📚 المواد</h2>
 <div class="tabs" id="tabs"></div>
-<div id="units"></div>
-</div>
-
-<div class="card">
-<h2>📝 الامتحانات المرسلة</h2>
-<table>
-<thead><tr><th>المادة</th><th>الامتحان</th><th>اليوم</th><th>الحالة</th></tr></thead>
-<tbody id="exams"></tbody>
-</table>
-</div>
-
-<div class="card">
-<h2>📅 المطلوب اليومي</h2>
-<table>
-<thead><tr><th>اليوم</th><th>المادة</th><th>المطلوب</th><th>الحالة</th></tr></thead>
-<tbody id="daily"></tbody>
-</table>
+<div id="list"></div>
 </div>
 </div>
 
 <script>
 const firebaseConfig={
- apiKey:"ضع_API_KEY هنا",
- authDomain:"ضع_PROJECT_ID.firebaseapp.com",
- databaseURL:"https://ضع_PROJECT_ID-default-rtdb.firebaseio.com",
- projectId:"ضع_PROJECT_ID",
- storageBucket:"ضع_PROJECT_ID.appspot.com",
- messagingSenderId:"ضع_SENDER_ID",
- appId:"ضع_APP_ID"
+ apiKey:"AIzaSyBqe1pLAKFvPownJYVRiDCX9AFzU7x63eU",
+ authDomain:"study-tracker-9b178.firebaseapp.com",
+ databaseURL:"https://study-tracker-9b178-default-rtdb.europe-west1.firebasedatabase.app",
+ projectId:"study-tracker-9b178",
+ storageBucket:"study-tracker-9b178.firebasestorage.app",
+ messagingSenderId:"512561880093",
+ appId:"1:512561880093:web:408fab84a2858926c1baf4"
 };
+const ADMIN_EMAIL="egywan@gmail.com";
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.database();
 const SUBJECTS=["عربي","إنجليزي","فيزياء","تاريخ"];
 const DAYS=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
-const STATUS=["لم تبدأ","جارية","منجزة"];
-let role="student",active=SUBJECTS[0],cache={subjects:{},days:{}};
+const ST=["لم تبدأ","جارية","منجزة"];
+let isAdmin=false,active=SUBJECTS[0],items={};
+fSubject.innerHTML=SUBJECTS.map(s=>`<option>${s}</option>`).join("");
+fDay.innerHTML=DAYS.map(s=>`<option>${s}</option>`).join("");
 
-document.getElementById("aSubject").innerHTML=SUBJECTS.map(s=>`<option>${s}</option>`).join("");
-document.getElementById("aDay").innerHTML=DAYS.map(d=>`<option>${d}</option>`).join("");
-
+function login(){auth.signInWithEmailAndPassword(email.value.trim(),password.value).catch(e=>msg.textContent="خطأ: "+e.message)}
 auth.onAuthStateChanged(u=>{
- if(!u){document.getElementById("auth").classList.remove("hidden");document.getElementById("app").classList.add("hidden");return}
- document.getElementById("auth").classList.add("hidden");
- document.getElementById("app").classList.remove("hidden");
- document.getElementById("userEmail").textContent=u.email;
- db.ref("users/"+u.uid).once("value").then(s=>{role=s.val()?.role||"student";if(role==="admin")document.getElementById("adminPanel").classList.remove("hidden");listen()});
+ login_el=document.getElementById("login");
+ if(!u){login_el.classList.remove("hidden");app.classList.add("hidden");return}
+ login_el.classList.add("hidden");app.classList.remove("hidden");
+ isAdmin=(u.email||"").toLowerCase()===ADMIN_EMAIL;
+ who.textContent=(isAdmin?"ولي الأمر: ":"الطالبة: ")+u.email;
+ admin.classList.toggle("hidden",!isAdmin);
+ db.ref("items").on("value",s=>{items=s.val()||{};render()});
 });
-
-function login(){
- auth.signInWithEmailAndPassword(email.value,password.value).catch(e=>authMsg.textContent=e.message);
-}
-function logout(){auth.signOut()}
-
-function listen(){
- db.ref("subjects").on("value",s=>{cache.subjects=s.val()||{};render()});
- db.ref("days").on("value",s=>{cache.days=s.val()||{};render()});
- db.ref("exams").on("value",s=>{cache.exams=s.val()||{};render()});
-}
-function setLessonStatus(subject,unitId,lessonId,status){
- if(role!=="student")return;
- db.ref(`subjects/${subject}/units/${unitId}/lessons/${lessonId}/status`).set(+status);
-}
-function setExamStatus(id,status){db.ref(`exams/${id}/status`).set(+status)}
-function setTaskStatus(day,id,status){db.ref(`days/${day}/${id}/status`).set(+status)}
 function addItem(){
- const s=aSubject.value,unit=aUnit.value.trim(),lesson=aLesson.value.trim(),type=aType.value,day=aDay.value;
- if(!unit||!lesson)return alert("أكمل اسم الوحدة والدرس/الامتحان");
- const ref=db.ref(`subjects/${s}/units`).push();
- ref.set({name:unit});
- const lid=ref.key;
- db.ref(`subjects/${s}/units/${lid}/lessons`).push().set({name:lesson,type,status:0});
- db.ref(`days/${day}`).push().set({subject:s,text:(type==="exam"?"امتحان: ":"")+lesson,status:0});
- if(type==="exam")db.ref("exams").push().set({subject:s,name:lesson,day,status:0});
- aLesson.value="";
+ if(!isAdmin)return;
+ if(!fUnit.value.trim()||!fName.value.trim())return alert("اكتب الوحدة والدرس");
+ db.ref("items").push({subject:fSubject.value,unit:fUnit.value.trim(),name:fName.value.trim(),type:fType.value,day:fDay.value,status:0,created:Date.now()});
+ fName.value="";
 }
+function setStatus(id,v){db.ref("items/"+id+"/status").set(+v)}
+function delItem(id){if(isAdmin&&confirm("حذف؟"))db.ref("items/"+id).remove()}
 function render(){
- document.getElementById("tabs").innerHTML=SUBJECTS.map(s=>`<button class="tab${active===s?" active":""}" onclick="active='${s}';render()">${s}</button>`).join("");
- const box=document.getElementById("units");box.innerHTML="";
- const units=(cache.subjects[active]?.units)||{};
- Object.entries(units).forEach(([uid,u])=>{
-  const lessons=Object.entries(u.lessons||{}).map(([lid,l])=>`<div class="lesson"><span>${l.name}${l.type==="exam"?" 📝":""}</span><select onchange="setLessonStatus('${active}','${uid}','${lid}',this.value)">${STATUS.map((x,i)=>`<option value="${i}" ${l.status==i?"selected":""}>${x}</option>`).join("")}</select><span class="status s${l.status}">${STATUS[l.status]}</span></div>`).join("");
-  box.innerHTML+=`<div class="unit"><div class="unit-head"><strong>${u.name}</strong></div>${lessons||'<p class="small" style="padding:8px">لا توجد دروس.</p>'}</div>`;
- });
- document.getElementById("exams").innerHTML=Object.entries(cache.exams||{}).map(([id,e])=>`<tr><td>${e.subject}</td><td>${e.name}</td><td>${e.day}</td><td><select onchange="setExamStatus('${id}',this.value)">${STATUS.map((x,i)=>`<option value="${i}" ${e.status==i?"selected":""}>${x}</option>`).join("")}</select></td></tr>`).join("")||'<tr><td colspan="4">لا يوجد امتحانات.</td></tr>';
- document.getElementById("daily").innerHTML=Object.entries(cache.days||{}).flatMap(([day,items])=>Object.entries(items||{}).map(([id,t])=>`<tr><td>${day}</td><td>${t.subject}</td><td>${t.text}</td><td><select onchange="setTaskStatus('${day}','${id}',this.value)">${STATUS.map((x,i)=>`<option value="${i}" ${t.status==i?"selected":""}>${x}</option>`).join("")}</select></td></tr>`)).join("")||'<tr><td colspan="4">لا يوجد مطلوب.</td></tr>';
+ tabs.innerHTML=SUBJECTS.map(s=>`<button class="tab ${s===active?"on":""}" onclick="active='${s}';render()">${s}</button>`).join("");
+ const all=Object.entries(items);
+ const done=all.filter(([,i])=>i.status==2).length;
+ const p=all.length?Math.round(done/all.length*100):0;
+ pct.textContent=p+"% ("+done+"/"+all.length+")";pbar.style.width=p+"%";
+ const mine=all.filter(([,i])=>i.subject===active);
+ const units={};mine.forEach(([id,i])=>{(units[i.unit]=units[i.unit]||[]).push([id,i])});
+ list.innerHTML=Object.keys(units).map(u=>`<div class="unit"><div class="uh">${u}</div>${units[u].map(([id,i])=>`<div class="item"><span>${i.type==="exam"?"📝 ":""}${i.name}</span><span class="small">${i.day}</span><select onchange="setStatus('${id}',this.value)">${ST.map((s,k)=>`<option value="${k}" ${i.status==k?"selected":""}>${s}</option>`).join("")}</select>${isAdmin?`<button class="del" onclick="delItem('${id}')">حذف</button>`:`<span class="pill s${i.status}">${ST[i.status]}</span>`}</div>`).join("")}</div>`).join("")||'<p class="small">لا يوجد مطلوب في هذه المادة بعد.</p>';
 }
 </script>
 </body>
